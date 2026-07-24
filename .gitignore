@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.log
+.agent/
+output.txt
+harness_output.txt
+agent.log

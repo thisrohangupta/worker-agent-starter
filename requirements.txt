@@ -1,0 +1,7 @@
+# Worker Agent starter — runtime dependencies.
+#
+# Swap `anthropic` for your own AI SDK (openai, google-genai, ...) if you build
+# with a different model provider. `mcp` is what connects to the Harness MCP
+# server; keep it regardless of which LLM you use.
+anthropic>=0.40
+mcp>=1.0.0

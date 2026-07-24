@@ -1,0 +1,55 @@
+# Example: use your Worker Agent in a Harness pipeline via the Agent step.
+#
+# The `type: Agent` step is the Harness Worker Agents feature. The platform:
+#   1. resolves `llmConnector` into the LLM credential env (e.g. ANTHROPIC_API_KEY),
+#   2. resolves each `mcpConnectors` entry into HARNESS_API_KEY / PLUGIN_MCP_SERVERS,
+#   3. runs the container image bound to `agentName` (your published image),
+#   4. passes the task through to the container as PLUGIN_TASK.
+#
+# Before running:
+#   * Publish your image (see README) and create a Harness Agent that points at
+#     it — its name goes in `agentName` below.
+#   * Create an LLM connector (Anthropic / Bedrock / Vertex) — its id goes in
+#     `llmConnector`.
+#   * Create a Harness MCP connector holding a PAT — its id goes in
+#     `mcpConnectors`. That PAT becomes HARNESS_API_KEY inside the container.
+#   * Replace the identifiers marked <...> below.
+
+pipeline:
+  name: worker-agent-example
+  identifier: worker_agent_example
+  projectIdentifier: <your_project>
+  orgIdentifier: <your_org>
+  tags: {}
+  stages:
+    - stage:
+        name: run-agent
+        identifier: run_agent
+        type: CI
+        spec:
+          cloneCodebase: false
+          platform:
+            os: Linux
+            arch: Amd64
+          runtime:
+            type: Cloud
+            spec: {}
+          execution:
+            steps:
+              - step:
+                  type: Agent
+                  name: Worker_Agent
+                  identifier: Worker_Agent
+                  spec:
+                    # The Harness Agent bound to YOUR published image.
+                    agentName: <your_agent_name>
+                    agentSettings:
+                      # LLM connector -> injected as the SDK's credential env.
+                      llmConnector: <your_llm_connector_id>
+                      # Harness MCP connector(s) -> HARNESS_API_KEY for the
+                      # in-container Harness MCP server. Add more for other MCP
+                      # servers your agent should reach.
+                      mcpConnectors:
+                        - <your_harness_mcp_connector_id>
+                    # The task. Use a runtime input so callers set it per-run.
+                    task: <+input>

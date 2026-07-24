@@ -1,0 +1,21 @@
+# Example: a Harness Agent definition that binds a name to your published image.
+#
+# Create this in your Harness project (Agents section). The `agentName` in
+# examples/pipeline.yaml must match this `identifier`. Once created, the Agent
+# step resolves the connectors and runs this image with the contract env vars.
+
+agent:
+  name: My Worker Agent
+  identifier: my_worker_agent
+  projectIdentifier: <your_project>
+  orgIdentifier: <your_org>
+  # The container image you built and pushed (see README "Publish").
+  image: <your-registry>/worker-agent:latest
+  # Optional: pin default resources for the step's pod.
+  resources:
+    limits:
+      memory: 2Gi
+      cpu: 1000m
+    requests:
+      memory: 512Mi
+      cpu: 250m
